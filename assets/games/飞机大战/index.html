@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>终焉之翼 · 飞机大战</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 主菜单 -->
+  <div id="main-menu" class="screen overlay">
+    <h1 class="title">终焉之翼</h1>
+    <p class="subtitle">NEON STRIKER</p>
+    <div class="menu-btns">
+      <button class="btn" data-action="story">剧情关卡</button>
+      <button class="btn" data-action="endless">无尽模式</button>
+      <button class="btn" data-action="bossrush">Boss Rush</button>
+      <button class="btn" data-action="shop">商店</button>
+      <button class="btn" data-action="help">操作说明</button>
+    </div>
+    <p class="hint" id="menu-hint">最高分：0</p>
+  </div>
+
+  <!-- 难度选择 -->
+  <div id="difficulty-menu" class="screen overlay hidden">
+    <h2 class="title small">选择难度</h2>
+    <div class="menu-btns">
+      <button class="btn" data-diff="easy">简单</button>
+      <button class="btn" data-diff="normal">普通</button>
+      <button class="btn" data-diff="hard">困难</button>
+      <button class="btn" data-diff="lunatic">弹幕地狱</button>
+    </div>
+    <button class="btn ghost" data-action="back-menu">返回</button>
+  </div>
+
+  <!-- 章节选择 -->
+  <div id="chapter-menu" class="screen overlay hidden">
+    <h2 class="title small">章节选择</h2>
+    <div class="menu-btns" id="chapter-list"></div>
+    <button class="btn ghost" data-action="back-diff">返回</button>
+  </div>
+
+  <!-- 商店 -->
+  <div id="shop-menu" class="screen overlay hidden">
+    <h2 class="title small">商店</h2>
+    <p class="hint">金币：<span id="coin-display">0</span></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="upgrade">装备升级</button>
+      <button class="tab" data-tab="skin">机体皮肤</button>
+      <button class="tab" data-tab="bg">背景图</button>
+    </div>
+    <div class="tab-content" id="shop-upgrade"></div>
+    <div class="tab-content hidden" id="shop-skin"></div>
+    <div class="tab-content hidden" id="shop-bg"></div>
+    <button class="btn ghost" data-action="back-menu">返回</button>
+  </div>
+
+  <!-- 操作说明 -->
+  <div id="help-menu" class="screen overlay hidden">
+    <h2 class="title small">操作说明</h2>
+    <div class="help-text">
+      <p><b>移动</b>：方向键 / WASD / 触屏拖动</p>
+      <p><b>射击</b>：自动连射</p>
+      <p><b>形态切换</b>：可自定义键 / 右键（宽束 ↔ 集束）</p>
+      <p><b>蓄力炮</b>：可自定义键长按（消耗能量）</p>
+      <p><b>炸弹</b>：可自定义键 / 双击屏幕（清屏 + 无敌）</p>
+      <p><b>慢速精确</b>：集束形态下显示判定点</p>
+      <hr>
+      <p>拾取 P 升级火力，O 召唤副机，B 获得炸弹，¥ 金币</p>
+      <p>擦弹可加分并保持连击</p>
+    </div>
+    <div class="menu-btns" style="margin-top:8px">
+      <button class="btn" data-action="keybind">自定义按键</button>
+      <button class="btn ghost" data-action="back-menu">返回</button>
+    </div>
+  </div>
+
+  <!-- 自定义按键 -->
+  <div id="keybind-menu" class="screen overlay hidden">
+    <h2 class="title small">自定义按键</h2>
+    <p class="hint" id="keybind-hint">点击右侧按钮后按下你想绑定的键</p>
+    <div class="menu-btns" id="keybind-list"></div>
+    <button class="btn ghost" data-action="back-help">返回</button>
+  </div>
+
+  <!-- 暂停 -->
+  <div id="pause-menu" class="screen overlay hidden">
+    <h2 class="title small">已暂停</h2>
+    <div class="menu-btns">
+      <button class="btn" data-action="resume">继续</button>
+      <button class="btn" data-action="restart">重新开始</button>
+      <button class="btn ghost" data-action="quit-menu">返回主菜单</button>
+    </div>
+  </div>
+
+  <!-- 结算 -->
+  <div id="result-menu" class="screen overlay hidden">
+    <h2 class="title small" id="result-title">关卡通过</h2>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="menu-btns">
+      <button class="btn" data-action="restart">再来一次</button>
+      <button class="btn" data-action="next" id="next-btn">下一关</button>
+      <button class="btn ghost" data-action="quit-menu">返回主菜单</button>
+    </div>
+  </div>
+
+  <!-- 触屏按钮 -->
+  <div id="touch-controls" class="hidden">
+    <div id="touch-bomb"></div>
+    <div id="touch-focus"></div>
+  </div>
+
+  <!-- 加载提示 -->
+  <div id="loading" class="screen overlay">
+    <h2 class="title small">加载中...</h2>
+  </div>
+</div>
+
+<!-- 脚本按依赖顺序引入，全部挂载到全局 Game 对象 -->
+<script src="js/utils.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/patterns.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/data.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

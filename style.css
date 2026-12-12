@@ -1,0 +1,62 @@
+*{box-sizing:border-box}
+:root{--ink:#12203a;--blue:#294fdb;--gray:#465674;--line:#d9deeb}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fbfcff;color:var(--ink);font:16px/1.78 "Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+h1,h2,h3,p{margin:0}a,button{color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none;font:inherit;padding:0}
+a:hover,button:hover{color:var(--blue)}:focus-visible{outline:3px solid #ff743a;outline-offset:5px}
+.wrap{width:min(1120px,88%);margin:auto}
+header{background:#fbfcfff5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav,.brand,.links,.actions,.foot,h2{display:flex;align-items:center}
+nav{height:78px;justify-content:space-between}
+.brand{font-size:19px;font-weight:750;gap:12px}.brand svg{color:var(--blue)}
+.links{gap:40px;font-size:15px}.contact{border:1px solid #b5c0da;padding:6px 17px;border-radius:30px;font-weight:600;font-size:14px}
+#toggle{display:none}
+.hero{display:grid;grid-template-columns:59% 41%;align-items:center;padding:55px 0 65px}
+.label,small{font-size:14px;letter-spacing:.055em;font-weight:600;color:var(--blue)}
+.label i{display:inline-block;background:#ff6839;width:9px;height:9px;border-radius:50%;margin-right:9px}
+h1{font-size:clamp(40px,4.85vw,68px);line-height:1.27;letter-spacing:-.047em;margin:23px 0 14px}h1 span{color:var(--blue)}
+h3{font-size:21px;line-height:1.5}.intro h3{font-size:clamp(17px,1.65vw,23px)}
+p{color:var(--gray);margin-top:12px}.intro p{max-width:495px;margin:19px 5% 30px 0;font-size:17px}
+.actions{gap:26px;font-weight:600;font-size:15px}
+.btn{background:var(--blue);color:white;padding:13px 21px;border-radius:10px;box-shadow:0 6px 18px #234dd91f}
+.btn:hover{background:#1435ae;color:white}.pdf{border-bottom:1px solid #aebcd9;padding:6px 0}
+.art{width:94%;max-width:400px;justify-self:center;aspect-ratio:400/420;position:relative;isolation:isolate}
+.grid{position:absolute;inset:0;background:radial-gradient(#b6c5f3 1px,transparent 1.6px) center/15px 15px;mask-image:radial-gradient(ellipse,#000 48%,transparent 76%)}
+.picture{position:absolute;inset:6% 15% 7%;border-radius:49% 49% 16px 16px;overflow:hidden;box-shadow:12px 12px #dce4ff}
+.picture img{width:100%;height:100%;object-fit:cover}
+.orbit{width:100%;position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(90deg,black 14%,transparent 15% 85%,black 86%),linear-gradient(black 28%,transparent 38% 84%,black 94%)}
+.sign{position:absolute;bottom:7%;right:3%;padding:5px 16px;background:#ffdf7b;color:#152047;font:italic 26px Georgia;transform:rotate(-7deg)}
+section{padding-bottom:78px}h2{font-size:29px;gap:14px;margin-bottom:24px;letter-spacing:.015em}h2:after{content:"";height:1px;flex:1;background:var(--line);margin-left:8px}
+em{font:italic 24px Georgia;color:var(--blue)}
+.feature{display:grid;grid-template-columns:42% 58%;background:#112653;color:white;border-radius:22px;overflow:hidden}
+.ocean{position:relative;background:radial-gradient(ellipse at 45% 48%,#175db5,#102a62 69%,#112653)}
+.ocean canvas{position:absolute;width:100%;height:100%;object-fit:contain}
+.ocean small{position:absolute;bottom:18px;left:24px;font:12px monospace;color:#b0dafa}
+.copy{padding:36px 40px}.copy .label{color:#a8c9ff}.copy h3{margin:9px 0 5px;font-size:25px}.copy strong{color:#ffdc82}
+.copy p{color:#d6e4ff;font-size:15px;margin-bottom:18px}
+.proof{color:#f8faff;font-size:14px;border-bottom:1px solid #7188ae;margin-right:22px}
+.proof:hover,footer a:hover,footer button:hover{color:#ffdb77}
+.duo,.games,#archive{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.duo article,.awards button{padding:28px 32px;background:#f0f4ff;border-radius:16px}
+.duo article:last-child{background:#edf6f6}.duo h3{margin-top:9px}
+.rows article{display:grid;grid-template-columns:31% 69%;padding:23px 0;border-bottom:1px solid var(--line)}
+.rows article:first-child{padding-top:4px}.rows p{margin:0}.rows h3{font-size:19px}
+.games{grid-template-columns:repeat(3,1fr)}.games img,.games canvas{display:block;border-radius:15px;width:100%;aspect-ratio:1.72;object-fit:cover;transition:transform .2s}
+.games a:hover :is(img,canvas){transform:translateY(-5px)}.games h3{margin-top:16px;font-size:19px}.games p{font-size:14px;margin-top:4px}
+.awards button{display:flex;align-items:center;text-align:left;gap:25px;font-size:20px;font-weight:bold}
+.awards img{width:85px;box-shadow:0 4px 15px #10255522}.awards small{display:block;color:var(--gray);font-size:13px;margin-top:6px;font-weight:400}
+details{margin-top:20px;border-bottom:1px solid var(--line);padding:12px 0 20px}
+summary{cursor:pointer;font-weight:600}#archive{grid-template-columns:repeat(4,1fr)}#archive img{width:100%;max-height:190px;object-fit:contain}
+footer{background:#112653;color:white;padding:56px 0 30px}footer .label{color:#aacaff}footer h3{margin:11px 0 21px;font-size:28px}footer a{display:inline-block;font-size:18px;margin-bottom:6px}footer button{margin-left:13px;color:#b3cbff;font-size:14px}
+.foot{justify-content:space-between;border-top:1px solid #ffffff30;margin-top:37px;padding-top:23px;color:#d5e1fa;font-size:13px}.foot a{font-size:14px;margin:0}
+dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:96dvh}dialog::backdrop{background:#061535e6}dialog img{max-width:92vw;max-height:88dvh;display:block}
+#close{position:absolute;right:6px;top:6px;background:#142241;color:white;font-size:27px;border-radius:50%;width:40px;line-height:40px}
+@media(max-width:860px){.links{gap:17px}.wrap{width:91%}.hero{padding:44px 0}.copy{padding:25px}.actions{gap:13px}.duo article,.awards button{padding:20px}.awards button{gap:14px}.games{gap:14px}.intro p{font-size:16px}}
+@media(max-width:730px){
+nav{height:62px}.contact{margin-left:auto;font-size:13px;padding:4px 12px}#toggle{display:block;margin-left:16px;font-size:14px}.brand{font-size:17px;gap:7px}.links{display:none;position:absolute;top:62px;left:0;width:100%;padding:18px 5%;background:white;box-shadow:0 12px 25px #12203a18;justify-content:space-between;gap:5px;font-size:14px}.links.show{display:flex}
+.wrap{width:89%}.hero{display:block;position:relative;padding:48px 0 42px}.art{width:24%;position:absolute;top:37px;right:-2%}.sign,.orbit,.grid{display:none}.picture{inset:0;border-radius:50%;box-shadow:4px 4px #dce4ff}.label{font-size:12px;letter-spacing:0}.intro .label{font-size:clamp(10px,2.95vw,14px)}h1{font-size:8.7vw;margin:14px 0 26px}.intro h3{font-size:clamp(16px,4.35vw,21px)}.intro p{margin:12px 0 22px;font-size:15px}.actions{gap:20px;font-size:14px}.btn{padding:11px 14px}
+h2{font-size:23px;margin-bottom:15px}em{font-size:20px}section{padding-bottom:45px}.feature,.games,.duo,.rows article{grid-template-columns:1fr}.ocean{aspect-ratio:1.8}.ocean small{left:16px;bottom:8px;font-size:10px}.copy{padding:20px}.copy h3{font-size:20px}.proof{margin-right:12px;font-size:13px}
+.duo{gap:12px;margin-top:12px}.duo h3,.rows h3{font-size:18px}p{font-size:15px}.rows p{margin-top:7px}.games{gap:25px}.games h3{margin-top:9px}.awards img{width:66px}.awards button{font-size:18px}#archive{grid-template-columns:1fr 1fr}footer h3{font-size:21px}.foot{font-size:11px}.foot a{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.picture{z-index:1}.sign{z-index:2}@media(max-width:730px){h1{font-size:8.2vw}}
